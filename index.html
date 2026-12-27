@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7a1024">
+  <title>Vòng Quay Lì Xì</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --size: min(88vw, 72vh, 540px); }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
+      color: #fff6df;
+      background:
+        radial-gradient(900px 420px at 50% -8%, rgba(255, 150, 140, 0.38), transparent 55%),
+        linear-gradient(180deg, #9a1b33 0%, #6b1022 48%, #3c0713 100%);
+      overflow: hidden;
+    }
+
+    .special-note {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border: 2px solid #f3c453;
+      border-radius: 999px;
+      background: rgba(60, 7, 19, 0.72);
+      font-size: clamp(14px, 2.4vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .special-note strong { color: #ffe055; }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #fff6df;
+      background: linear-gradient(135deg, #ff5c6c, #e6192e 55%, #b3091f);
+      box-shadow: 0 0 10px rgba(255, 50, 70, 0.8);
+      flex: none;
+    }
+
+    .petal {
+      position: fixed;
+      top: -12vh;
+      z-index: 0;
+      pointer-events: none;
+      border-radius: 80% 12% 75% 18%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+      to { transform: translate3d(24px, 118vh, 0) rotate(240deg); }
+    }
+
+    .wheel-box {
+      position: relative;
+      z-index: 1;
+      width: var(--size);
+      height: var(--size);
+    }
+
+    #wheel {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow:
+        0 0 0 8px #f3c453,
+        0 0 0 15px #7c1730,
+        0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .wheel-box.spinning #wheel { cursor: progress; }
+
+    .lights {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bulb {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 13px;
+      height: 13px;
+      margin: -6px 0 0 -6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, #ff4b5c 62%);
+      box-shadow: 0 0 8px #ff4b5c;
+      transform: rotate(var(--a)) translateY(calc(var(--size) / -2 + 2px));
+      animation: blink 1.15s infinite;
+    }
+
+    .bulb.alt {
+      background: radial-gradient(circle at 35% 35%, #fff, #f3c453 62%);
+      box-shadow: 0 0 8px #f3c453;
+    }
+
+    .wheel-box.spinning .bulb { animation-duration: 0.18s; }
+
+    @keyframes blink {
+      0%, 100% { filter: brightness(1.15); }
+      50% { filter: brightness(0.45); }
+    }
+
+    .pointer {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: -16px;
+      width: 42px;
+      height: 64px;
+      transform: translateX(-50%);
+      transform-origin: 50% 14px;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
+    }
+
+    .wheel-box.spinning .pointer { animation: nudge 0.14s linear infinite; }
+
+    @keyframes nudge {
+      0%, 100% { transform: translateX(-50%) rotate(-8deg); }
+      50% { transform: translateX(-50%) rotate(8deg); }
+    }
+
+    #spinBtn {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 50%;
+      width: 27%;
+      height: 27%;
+      transform: translate(-50%, -50%);
+      border: 5px solid #f6d56b;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #ff6778, #b0102c 68%);
+      color: #fff8ea;
+      font: 800 clamp(16px, 2.6vw, 24px) "Be Vietnam Pro", "Segoe UI", sans-serif;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #641022, inset 0 0 0 3px rgba(255, 255, 255, 0.16);
+    }
+
+    #spinBtn:active:not(:disabled) {
+      transform: translate(-50%, calc(-50% + 3px));
+      box-shadow: 0 4px 0 #641022, inset 0 0 0 3px rgba(255, 255, 255, 0.16);
+    }
+
+    #spinBtn:disabled { cursor: progress; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(28, 0, 8, 0.62);
+      transition: opacity 0.25s ease;
+    }
+
+    .modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card {
+      width: min(92vw, 420px);
+      padding: 28px 22px 22px;
+      border: 2px solid #f3c453;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #b4233c, #7a1228);
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal.show .card { animation: pop 0.4s cubic-bezier(0.2, 1.35, 0.4, 1); }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+
+    .card h2 {
+      margin: 8px 0;
+      font-size: clamp(28px, 5vw, 36px);
+    }
+
+    .amount {
+      margin: 0 0 18px;
+      color: #ffe9a8;
+      font-size: clamp(36px, 7vw, 54px);
+      font-weight: 800;
+    }
+
+    #again {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(#ffe7a8, #f0c14a);
+      color: #6e1224;
+      font: 800 18px "Be Vietnam Pro", "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petal, .bulb, .pointer, .modal.show .card { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="petals" aria-hidden="true"></div>
+
+  <div class="special-note">
+    <span class="swatch" aria-hidden="true"></span>
+    <span>Giải đặc biệt: <strong>200K</strong></span>
+  </div>
+
+  <div class="wheel-box" id="wheelBox">
+    <svg class="pointer" viewBox="0 0 48 70" aria-hidden="true">
+      <path d="M24 66c9-18 18-30 18-42a18 18 0 1 0-36 0c0 12 9 24 18 42z" fill="#f6d56b" stroke="#fff6df" stroke-width="2"></path>
+      <circle cx="24" cy="22" r="7" fill="#fffaf0" stroke="#a87412" stroke-width="2"></circle>
+    </svg>
+    <div class="lights" id="lights"></div>
+    <canvas id="wheel" width="560" height="560" aria-label="Vòng quay lì xì"></canvas>
+    <button id="spinBtn" type="button">QUAY</button>
+  </div>
+
+  <div id="modal" class="modal" inert aria-hidden="true">
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div aria-hidden="true" style="font-size:64px;line-height:1">🧧</div>
+      <h2 id="resultTitle">Chúc mừng!</h2>
+      <p class="amount" id="resultAmount">0 đồng</p>
+      <button id="again" type="button">Quay tiếp</button>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const PRIZES = [
+      { short: "20K", amount: 20000, pct: 50, visualPct: 49.5, color: "#1664d8", text: "#fff8ec" },
+      { short: "50K", amount: 50000, pct: 39, visualPct: 35, color: "#1664d8", text: "#fff8ec" },
+      { short: "100K", amount: 100000, pct: 10, visualPct: 14, color: "#1664d8", text: "#fff8ec" },
+      { short: "200K", amount: 200000, pct: 1, visualPct: 1.5, color: "#e6192e", text: "#fff8ec", highlight: true }
+    ];
+
+    const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25];
+    const TUNE = [0, 2, 3, 2, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 2, 3, 4, 3, 2, 1, 0];
+
+    let cursor = 0;
+    const segments = PRIZES.map((prize, index) => {
+      const start = cursor;
+      cursor += prize.visualPct;
+      return { ...prize, start, end: index === PRIZES.length - 1 ? 100 : cursor };
+    });
+
+    const wheel = document.getElementById("wheel");
+    const wheelBox = document.getElementById("wheelBox");
+    const spinBtn = document.getElementById("spinBtn");
+    const modal = document.getElementById("modal");
+    const resultAmount = document.getElementById("resultAmount");
+    const again = document.getElementById("again");
+
+    let rotation = 270;
+    let spinning = false;
+    let audio = null;
+
+    function money(amount) {
+      return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function mod360(value) {
+      return ((value % 360) + 360) % 360;
+    }
+
+    function prizeAt(percent) {
+      const value = ((percent % 100) + 100) % 100;
+      for (let i = 0; i < segments.length; i += 1) {
+        const end = i === segments.length - 1 ? 100 : segments[i].end;
+        if (value >= segments[i].start && value < end) return segments[i];
+      }
+      return segments[0];
+    }
+
+    function arc(percent) {
+      return -Math.PI / 2 + (percent / 100) * Math.PI * 2;
+    }
+
+    function ensureAudio() {
+      if (audio) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const master = ctx.createGain();
+      master.gain.value = 0.16;
+      master.connect(ctx.destination);
+      audio = { ctx, master, next: 0, step: 0, timer: 0 };
+    }
+
+    function playNote(degree, time) {
+      const osc = audio.ctx.createOscillator();
+      const gain = audio.ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(SCALE[degree], time);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.exponentialRampToValueAtTime(0.2, time + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.4);
+      osc.connect(gain);
+      gain.connect(audio.master);
+      osc.start(time);
+      osc.stop(time + 0.42);
+    }
+
+    function startMusic() {
+      ensureAudio();
+      if (!audio || audio.timer) return;
+      audio.ctx.resume();
+      audio.next = audio.ctx.currentTime + 0.05;
+      const pump = () => {
+        if (audio.next < audio.ctx.currentTime) audio.next = audio.ctx.currentTime;
+        const horizon = audio.ctx.currentTime + 0.35;
+        while (audio.next < horizon) {
+          playNote(TUNE[audio.step % TUNE.length], audio.next);
+          audio.step += 1;
+          audio.next += 0.48;
+        }
+      };
+      audio.timer = window.setInterval(pump, 120);
+      pump();
+    }
+
+    function playWin() {
+      if (!audio) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, index) => {
+        const time = audio.ctx.currentTime + index * 0.11;
+        const osc = audio.ctx.createOscillator();
+        const gain = audio.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.exponentialRampToValueAtTime(0.25, time + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.32);
+        osc.connect(gain);
+        gain.connect(audio.master);
+        osc.start(time);
+        osc.stop(time + 0.34);
+      });
+    }
+
+    function draw() {
+      const size = wheelBox.clientWidth;
+      if (!size) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      wheel.width = Math.round(size * dpr);
+      wheel.height = Math.round(size * dpr);
+      const ctx = wheel.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size / 2 - 8;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "#5c0c1c";
+      ctx.fill();
+
+      [...segments].sort((a, b) => b.pct - a.pct).forEach((segment) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, arc(segment.start), arc(segment.end));
+        ctx.closePath();
+        if (segment.highlight) {
+          const grad = ctx.createRadialGradient(cx, cy, radius * 0.25, cx, cy, radius);
+          grad.addColorStop(0, "#ff5c6c");
+          grad.addColorStop(0.65, "#e6192e");
+          grad.addColorStop(1, "#b3091f");
+          ctx.fillStyle = grad;
+        } else {
+          ctx.fillStyle = segment.color;
+        }
+        ctx.fill();
+        ctx.strokeStyle = segment.highlight ? "#fff6df" : "rgba(255, 246, 223, 0.5)";
+        ctx.lineWidth = segment.highlight ? 2 : 2.5;
+        ctx.stroke();
+      });
+
+      segments.forEach((segment) => {
+        if (segment.highlight) return;
+        const mid = arc((segment.start + segment.end) / 2);
+        const dist = radius * 0.63;
+        ctx.save();
+        ctx.translate(cx + Math.cos(mid) * dist, cy + Math.sin(mid) * dist);
+        ctx.fillStyle = segment.text;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const fontPx = Math.max(18, Math.round(size * 0.055));
+        ctx.font = `800 ${fontPx}px "Be Vietnam Pro", "Segoe UI", sans-serif`;
+        ctx.fillText(segment.short, 0, 0);
+        ctx.restore();
+      });
+
+      for (let i = 0; i < 28; i += 1) {
+        const pct = (i / 28) * 100;
+        if (prizeAt(pct).pct < 5) continue;
+        const angle = arc(pct);
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(angle) * (radius - 15), cy + Math.sin(angle) * (radius - 15), Math.max(3, size * 0.011), 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? "#fff6df" : "#ffd0dc";
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius - 1, 0, Math.PI * 2);
+      ctx.strokeStyle = "#f6d56b";
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.31, 0, Math.PI * 2);
+      ctx.fillStyle = "#6e1022";
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#f3c453";
+      ctx.stroke();
+    }
+
+    function showResult(amount) {
+      resultAmount.textContent = `${money(amount)} đồng`;
+      modal.classList.add("show");
+      modal.removeAttribute("inert");
+      modal.setAttribute("aria-hidden", "false");
+      playWin();
+      again.focus();
+    }
+
+    function hideResult() {
+      modal.classList.remove("show");
+      modal.setAttribute("inert", "");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function pickPrize() {
+      const total = segments.reduce((sum, segment) => sum + segment.pct, 0);
+      let roll = Math.random() * total;
+      for (const segment of segments) {
+        roll -= segment.pct;
+        if (roll < 0) return segment;
+      }
+      return segments[0];
+    }
+
+    function spin() {
+      if (spinning || modal.classList.contains("show")) return;
+      startMusic();
+      spinning = true;
+      spinBtn.disabled = true;
+      spinBtn.textContent = "XOAY";
+      wheelBox.classList.add("spinning");
+
+      const winner = pickPrize();
+      const pad = Math.min(0.4, (winner.end - winner.start) * 0.2);
+      const targetPercent = winner.start + pad + Math.random() * (winner.end - winner.start - pad * 2);
+      const targetDeg = targetPercent * 3.6;
+      const turns = 8 + Math.floor(Math.random() * 3);
+      const currentMod = mod360(rotation);
+      let delta = mod360(360 - targetDeg) - currentMod;
+      if (delta < 0) delta += 360;
+      const distance = turns * 360 + delta;
+      const from = rotation;
+      const duration = 11200;
+      const t0 = performance.now();
+
+      function frame(now) {
+        const progress = Math.min(1, (now - t0) / duration);
+        rotation = from + distance * (1 - (1 - progress) ** 4.4);
+        wheel.style.transform = `rotate(${rotation}deg)`;
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+          return;
+        }
+        rotation = from + distance;
+        wheel.style.transform = `rotate(${rotation}deg)`;
+        const landed = mod360(360 - mod360(rotation)) / 360 * 100;
+        spinning = false;
+        spinBtn.disabled = false;
+        spinBtn.textContent = "QUAY";
+        wheelBox.classList.remove("spinning");
+        showResult(prizeAt(landed).amount);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    const lights = document.getElementById("lights");
+    for (let i = 0; i < 24; i += 1) {
+      const bulb = document.createElement("span");
+      bulb.className = `bulb${i % 2 ? " alt" : ""}`;
+      bulb.style.setProperty("--a", `${(360 / 24) * i}deg`);
+      bulb.style.animationDelay = `${(i % 6) * 0.12}s`;
+      lights.append(bulb);
+    }
+
+    const petals = document.getElementById("petals");
+    ["#ffd0dc", "#ffd56a", "#fff1b8", "#ff9aaf"].forEach((color, index) => {
+      for (let n = 0; n < 4; n += 1) {
+        const petal = document.createElement("i");
+        petal.className = "petal";
+        const width = 10 + ((index + n) % 5) * 2;
+        petal.style.left = `${(index * 23 + n * 11) % 100}vw`;
+        petal.style.width = `${width}px`;
+        petal.style.height = `${width * 1.35}px`;
+        petal.style.background = color;
+        petal.style.animationDuration = `${10 + n * 2}s`;
+        petal.style.animationDelay = `${-(index * 3 + n)}s`;
+        petals.append(petal);
+      }
+    });
+
+    wheel.style.transform = `rotate(${rotation}deg)`;
+    draw();
+    window.addEventListener("resize", draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+    wheel.addEventListener("click", (event) => {
+      const rect = wheel.getBoundingClientRect();
+      const x = event.clientX - (rect.left + rect.width / 2);
+      const y = event.clientY - (rect.top + rect.height / 2);
+      if (x * x + y * y > (wheel.offsetWidth / 2) ** 2) return;
+      spin();
+    });
+    spinBtn.addEventListener("click", spin);
+    again.addEventListener("click", hideResult);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hideResult();
+      if (event.code === "Space" && !event.repeat && document.activeElement.tagName !== "BUTTON") {
+        event.preventDefault();
+        spin();
+      }
+    });
+  </script>
+</body>
+</html>
