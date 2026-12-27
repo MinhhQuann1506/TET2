@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7a1024">
   <title>Vòng Quay Lì Xì</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --size: min(88vw, 72vh, 540px); }
+    :root {
+      --size: min(88vw, 72vh, 540px);
+    }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -48,7 +54,9 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
-    .special-note strong { color: #ffe055; }
+    .special-note strong {
+      color: #ffe055;
+    }
 
     .swatch {
       width: 22px;
@@ -70,8 +78,13 @@
     }
 
     @keyframes fall {
-      from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
-      to { transform: translate3d(24px, 118vh, 0) rotate(240deg); }
+      from {
+        transform: translate3d(0, -12vh, 0) rotate(0deg);
+      }
+
+      to {
+        transform: translate3d(24px, 118vh, 0) rotate(240deg);
+      }
     }
 
     .wheel-box {
@@ -93,7 +106,9 @@
         0 18px 40px rgba(0, 0, 0, 0.38);
     }
 
-    .wheel-box.spinning #wheel { cursor: progress; }
+    .wheel-box.spinning #wheel {
+      cursor: progress;
+    }
 
     .lights {
       position: absolute;
@@ -121,11 +136,20 @@
       box-shadow: 0 0 8px #f3c453;
     }
 
-    .wheel-box.spinning .bulb { animation-duration: 0.18s; }
+    .wheel-box.spinning .bulb {
+      animation-duration: 0.18s;
+    }
 
     @keyframes blink {
-      0%, 100% { filter: brightness(1.15); }
-      50% { filter: brightness(0.45); }
+
+      0%,
+      100% {
+        filter: brightness(1.15);
+      }
+
+      50% {
+        filter: brightness(0.45);
+      }
     }
 
     .pointer {
@@ -141,11 +165,20 @@
       filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
     }
 
-    .wheel-box.spinning .pointer { animation: nudge 0.14s linear infinite; }
+    .wheel-box.spinning .pointer {
+      animation: nudge 0.14s linear infinite;
+    }
 
     @keyframes nudge {
-      0%, 100% { transform: translateX(-50%) rotate(-8deg); }
-      50% { transform: translateX(-50%) rotate(8deg); }
+
+      0%,
+      100% {
+        transform: translateX(-50%) rotate(-8deg);
+      }
+
+      50% {
+        transform: translateX(-50%) rotate(8deg);
+      }
     }
 
     #spinBtn {
@@ -171,7 +204,9 @@
       box-shadow: 0 4px 0 #641022, inset 0 0 0 3px rgba(255, 255, 255, 0.16);
     }
 
-    #spinBtn:disabled { cursor: progress; }
+    #spinBtn:disabled {
+      cursor: progress;
+    }
 
     .modal {
       position: fixed;
@@ -203,11 +238,20 @@
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
     }
 
-    .modal.show .card { animation: pop 0.4s cubic-bezier(0.2, 1.35, 0.4, 1); }
+    .modal.show .card {
+      animation: pop 0.4s cubic-bezier(0.2, 1.35, 0.4, 1);
+    }
 
     @keyframes pop {
-      from { transform: scale(0.8); opacity: 0; }
-      to { transform: none; opacity: 1; }
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: none;
+        opacity: 1;
+      }
     }
 
     .card h2 {
@@ -234,10 +278,17 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .petal, .bulb, .pointer, .modal.show .card { animation: none !important; }
+
+      .petal,
+      .bulb,
+      .pointer,
+      .modal.show .card {
+        animation: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <div id="petals" aria-hidden="true"></div>
 
@@ -248,7 +299,8 @@
 
   <div class="wheel-box" id="wheelBox">
     <svg class="pointer" viewBox="0 0 48 70" aria-hidden="true">
-      <path d="M24 66c9-18 18-30 18-42a18 18 0 1 0-36 0c0 12 9 24 18 42z" fill="#f6d56b" stroke="#fff6df" stroke-width="2"></path>
+      <path d="M24 66c9-18 18-30 18-42a18 18 0 1 0-36 0c0 12 9 24 18 42z" fill="#f6d56b" stroke="#fff6df"
+        stroke-width="2"></path>
       <circle cx="24" cy="22" r="7" fill="#fffaf0" stroke="#a87412" stroke-width="2"></circle>
     </svg>
     <div class="lights" id="lights"></div>
@@ -265,6 +317,9 @@
     </div>
   </div>
 
+  <audio id="bgMusic" src="u_iykwpf3hqf-xo-so-kien-thiet-dxy-remix-u6dmfrox9-m-447476.mp3" autoplay loop
+    preload="auto"></audio>
+
   <script>
     "use strict";
 
@@ -274,9 +329,6 @@
       { short: "100K", amount: 100000, pct: 10, visualPct: 14, color: "#1664d8", text: "#fff8ec" },
       { short: "200K", amount: 200000, pct: 1, visualPct: 1.5, color: "#e6192e", text: "#fff8ec", highlight: true }
     ];
-
-    const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25];
-    const TUNE = [0, 2, 3, 2, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 2, 3, 4, 3, 2, 1, 0];
 
     let cursor = 0;
     const segments = PRIZES.map((prize, index) => {
@@ -291,6 +343,10 @@
     const modal = document.getElementById("modal");
     const resultAmount = document.getElementById("resultAmount");
     const again = document.getElementById("again");
+    const bgMusic = document.getElementById("bgMusic");
+    const CHORUS_START = 37;
+    let musicStarted = false;
+    bgMusic.volume = 0.45;
 
     let rotation = 270;
     let spinning = false;
@@ -325,39 +381,20 @@
       const master = ctx.createGain();
       master.gain.value = 0.16;
       master.connect(ctx.destination);
-      audio = { ctx, master, next: 0, step: 0, timer: 0 };
+      audio = { ctx, master };
     }
 
-    function playNote(degree, time) {
-      const osc = audio.ctx.createOscillator();
-      const gain = audio.ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(SCALE[degree], time);
-      gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.exponentialRampToValueAtTime(0.2, time + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.4);
-      osc.connect(gain);
-      gain.connect(audio.master);
-      osc.start(time);
-      osc.stop(time + 0.42);
+    function seekChorus() {
+      if (musicStarted || bgMusic.readyState < 1) return;
+      bgMusic.currentTime = CHORUS_START;
+      musicStarted = true;
     }
 
     function startMusic() {
       ensureAudio();
-      if (!audio || audio.timer) return;
-      audio.ctx.resume();
-      audio.next = audio.ctx.currentTime + 0.05;
-      const pump = () => {
-        if (audio.next < audio.ctx.currentTime) audio.next = audio.ctx.currentTime;
-        const horizon = audio.ctx.currentTime + 0.35;
-        while (audio.next < horizon) {
-          playNote(TUNE[audio.step % TUNE.length], audio.next);
-          audio.step += 1;
-          audio.next += 0.48;
-        }
-      };
-      audio.timer = window.setInterval(pump, 120);
-      pump();
+      if (audio) audio.ctx.resume();
+      seekChorus();
+      if (bgMusic.paused) bgMusic.play().catch(() => { });
     }
 
     function playWin() {
@@ -561,6 +598,13 @@
     });
     spinBtn.addEventListener("click", spin);
     again.addEventListener("click", hideResult);
+    bgMusic.addEventListener("loadedmetadata", seekChorus, { once: true });
+    startMusic();
+    bgMusic.addEventListener("canplay", () => {
+      seekChorus();
+      if (bgMusic.paused) bgMusic.play().catch(() => { });
+    }, { once: true });
+    document.addEventListener("pointerdown", startMusic, { once: true });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") hideResult();
       if (event.code === "Space" && !event.repeat && document.activeElement.tagName !== "BUTTON") {
@@ -570,4 +614,5 @@
     });
   </script>
 </body>
+
 </html>
